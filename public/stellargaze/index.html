@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1218">
+  <meta name="description" content="StellarGaze is a handheld light meter for mapping campus lighting. Try a simulated survey and examine a real night walk in Shenzhen.">
+  <title>StellarGaze · Light Pollution, Visualized.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research.css">
+  <script defer src="atlas.js"></script>
+  <script defer src="skyglow.js"></script>
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="terminal.js"></script>
+  <script defer src="recording.js"></script>
+  <script defer src="research.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="StellarGaze home">
+      <svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5"/><circle cx="16" cy="16" r="4.5" fill="currentColor" stroke="none"/></svg>
+      StellarGaze
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#product">Product</a><a href="#applications">Applications</a><a href="#research">Research</a><a href="#about">About us</a>
+    </nav>
+    <button class="try" type="button" aria-controls="survey-log" aria-expanded="false">Try it</button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-label="StellarGaze and Night Atlas">
+    <canvas id="skyglow" aria-hidden="true"></canvas>
+    <div class="wrap stage">
+      <div id="introduction">
+        <h1>Light Pollution,<br><em>Visualized.</em></h1>
+        <p>StellarGaze is a handheld light meter that turns a walk after dark into a map of campus lighting.</p>
+        <a class="primary" href="#product">Explore StellarGaze</a>
+      </div>
+      <div id="survey-log" hidden>
+        <p class="eyebrow">Campus simulation</p>
+        <h2 tabindex="-1">Night Atlas</h2>
+        <p id="next"></p>
+        <ol id="measurements" aria-label="Your simulated light readings"></ol>
+        <div class="log-actions"><button id="reset" type="button">Start over</button><a id="export" download="night-atlas-simulation.csv" hidden>Save survey CSV</a></div>
+      </div>
+      <figure class="viewer">
+        <div class="scope" id="scope" role="group" aria-label="Simulated campus. Select a marker to record its light level.">
+          <img class="model" id="campus" fetchpriority="high" src="assets/night-atlas.webp" alt="Model of a campus with a wooded footpath, a central plaza and an amber-lit entrance">
+          <img class="model spectrum" id="thermal" src="assets/night-atlas-spectrum.webp" alt="">
+          <canvas id="distribution" aria-hidden="true"></canvas>
+          <div class="lens" aria-hidden="true"></div>
+          <button type="button" class="pin" aria-label="A, woodland path" style="left:14%;top:55%">A</button>
+          <button type="button" class="pin" aria-label="B, plaza" style="left:51%;top:49%">B</button>
+          <button type="button" class="pin" aria-label="C, entrance" style="left:81%;top:58%">C</button>
+        </div>
+        <figcaption>
+          <div class="guide"><span id="hint">Select A, B or C to take a reading</span><span>Simulation</span></div>
+          <div class="meter">
+            <strong id="place">Plaza</strong>
+            <span class="value"><span id="reading">13.28</span> lx</span>
+            <button type="button" id="lamp" aria-pressed="true"><span class="toggle" aria-hidden="true"></span>Entrance lamp <b>on</b></button>
+          </div>
+        </figcaption>
+        <span class="sr" id="status" role="status"></span>
+      </figure>
+    </div>
+  </section>
+
+  <section id="product" class="section">
+    <div class="wrap product-layout">
+      <div class="gallery">
+        <div class="photo-area">
+          <div class="terminal-motion"><img src="assets/terminal-render.webp" alt="3D model of the StellarGaze handheld meter" loading="lazy"></div>
+          <span id="model-help">Prototype render</span>
+          <div id="photo" hidden></div>
+        </div>
+        <div class="thumbs" role="group" aria-label="Product views">
+          <button type="button" data-view="model" aria-pressed="true"><img src="assets/terminal-render.webp" alt="" loading="lazy">3D model</button>
+          <button type="button" data-view="photo" aria-pressed="false"><span id="miniature" aria-hidden="true"></span>Prototype</button>
+        </div>
+      </div>
+      <div class="product-copy">
+        <p class="eyebrow">Product</p>
+        <h2>What the meter records</h2>
+        <p>Walk a route with the meter held level. About every two seconds, it logs a light reading with the time and, when available, a GPS position. The file lets you match a change in light to a place without stopping to take notes.</p>
+        <dl class="specs">
+          <div><dt>Light level</dt><dd>The TSL2591 measures light reaching the sensor in lux.</dd></div>
+          <div><dt>Spectrum</dt><dd>The AS7341 records ten channels of relative light intensity.</dd></div>
+          <div><dt>Conditions</dt><dd>The SHT31 updates temperature and humidity every eight seconds.</dd></div>
+          <div><dt>Location</dt><dd>The GT-U8 adds coordinates when it has a GPS fix.</dd></div>
+        </dl>
+        <p class="technical">ESP32-C3 controller · OLED display · 26 fields per CSV record</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="applications" class="section">
+    <div class="wrap uses">
+      <div><p class="eyebrow">Applications</p><h2>Where does a path light reach?</h2>
+      <p>Start at a school entrance. Walk toward the trees. A change in the readings gives you somewhere to investigate.</p></div>
+      <div class="use-list">
+        <h3>For science classes</h3>
+        <p>Take ten readings at the entrance and ten on a nearby path. Keep the sensor at the same height and angle, compare the medians, then repeat the walk another night at the same time.</p>
+        <h3>For campus facilities teams</h3>
+        <p>Check where light reaches beyond a walkway. If a fixture is adjusted, repeat the route and see how readings changed on the path and at its edge.</p>
+        <h3>For community surveys</h3>
+        <p>Give volunteers a shared route and a consistent way to record conditions. Compare the logs and return to unusual readings together before drawing conclusions.</p>
+        <a href="https://darksky.org/resources/guides-and-how-tos/lighting-principles/">DarkSky’s outdoor lighting principles</a>
+      </div>
+    </div>
+  </section>
+<section id="research" class="section research" aria-labelledby="research-title">
+  <div class="wrap">
+    <div class="research-intro">
+      <p class="eyebrow">Research · 15 August 2026</p>
+      <h2 id="research-title">What changed in 16 seconds?</h2>
+      <p>During one night walk, the meter jumped from 1.892 to 175.857 lx. Select either timestamp to see where the reading was taken.</p>
+    </div>
+
+    <div class="research-grid">
+      <div class="research-map-wrap">
+        <div class="research-map-head"><span><i></i> GPS TRACK</span><span>15 AUG 2026</span></div>
+        <canvas id="research-map" aria-label="Map of 508 field readings with a marked peak and a recording gap"></canvas>
+        <div class="research-map-key"><span class="research-key-line"></span><span>≤5 lx</span><span class="research-key-mid"></span><span>&gt;5–20 lx</span><span class="research-key-hot"></span><span>&gt;20 lx</span></div>
+      </div>
+
+      <aside class="research-readout">
+        <p class="eyebrow" id="research-index">READING 174 / 508</p>
+        <time id="research-time" datetime="2026-08-15T21:44:44">21:44:44</time>
+        <div class="research-lux"><output id="research-lux" aria-live="off" for="research-scrub">175.857</output><span>lx</span></div>
+        <p class="research-unit">Ground-level illuminance</p>
+        <dl class="research-conditions"><div><dt>Temperature</dt><dd id="research-temp">26.61 °C</dd></div><div><dt>Humidity</dt><dd id="research-humidity">30.41% RH</dd></div></dl>
+        <p class="research-note" id="research-note">Peak reading. Check the stretch again before drawing a conclusion about its source.</p>
+
+        <div class="research-timeline" id="research-timeline" aria-label="Notable readings in the recording">
+          <div class="research-timeline-line"></div>
+          <button type="button" class="research-marker earlier" data-index="165"><span>21:44:28</span><strong>1.892 lx</strong><small>16 seconds earlier</small></button>
+          <button type="button" class="research-marker peak" data-index="173"><span>21:44:44</span><strong>175.857 lx</strong><small>Peak reading</small></button>
+        </div>
+
+        <div class="research-controls"><button id="research-play" type="button">Play route</button><label for="research-scrub">Survey position</label><input id="research-scrub" type="range" min="0" max="507" value="173" aria-valuetext="Reading 174 of 508, 21:44:44, 175.857 lux"></div>
+        <a class="research-download" href="survey-2026-08-15.csv" download>Download the 567-row field log</a>
+      </aside>
+    </div>
+
+    <dl class="research-stats"><div><dt>567</dt><dd>light readings</dd></div><div><dt>508</dt><dd>with GPS position</dd></div><div><dt>20 min 58 s</dt><dd>recording duration</dd></div><div><dt>128 s</dt><dd>largest recording gap</dd></div></dl>
+
+    <div class="research-details">
+      <details><summary>What did the spectral sensor record?</summary>
+        <p>These are raw channel counts at <span id="channel-time"></span>. Select a point on the route to inspect another sample. The bars scale to the largest count in each sample. They cannot be used to compare absolute brightness across samples.</p>
+        <dl id="channels"></dl>
+      </details>
+      <details><summary>How to verify the numbers</summary><p>Open the field log and sort the lux column numerically. The 284th value is the median, 1.892 lx. The largest value is 175.857 lx. Use all 567 rows, including the 59 without GPS. The log omits exact coordinates. The recording skips from 21:46:08 to 21:48:16.</p></details>
+      <details><summary>What can a lux reading tell us?</summary><p>Lux measures light reaching a surface. A high reading cannot identify its source or establish that a path is too bright. This survey measures ground-level light. Measuring calibrated sky brightness requires a different method, such as the one used by the <a href="https://www.unihedron.com/projects/sqm-l/">Unihedron SQM-L</a>.</p></details>
+      <details><summary>How did the earlier campus test compare?</summary><p>On 4 August, the team reported 779 readings in 25 min 57 s, a median of 0.340 lx and a peak of 94.651 lx. That survey followed another route. The earlier source log is unavailable here.</p></details>
+      <details><summary>What should we test next?</summary><p>Repeat the route with a reference lux meter beside the prototype. Keep the height and angle fixed at dim and bright stops, then report the differences and uncertainty before making accuracy claims.</p></details>
+    </div>
+  </div>
+</section>
+
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="story">
+        <div><p class="eyebrow">About us</p><h2>Our team</h2>
+          <p>We’re students at BASIS International School Shenzhen. We built StellarGaze to study light pollution along the paths we walk every day. Our first challenge was keeping track of where each reading came from after dark.</p>
+        </div>
+        <div><h3>Our mission</h3><p class="mission">We want students to have a say in how their campuses are lit.</p>
+          <p>A class can map a bright spot, suggest a change and walk the same route again to see whether it helped. We share our methods and the gaps in our data so other schools can repeat the survey.</p>
+        </div>
+      </div>
+      <dl class="roster">
+        <div><dt>Hollis</dt><dd>Design</dd></div>
+        <div><dt>Benjamin</dt><dd>Research</dd></div>
+        <div><dt>Abraham</dt><dd>Web design and technology</dd></div>
+        <div><dt>Brian</dt><dd></dd></div>
+        <div><dt>Andy</dt><dd></dd></div>
+      </dl>
+      <details><summary>Sources and credits</summary>
+        <p>The StellarGaze team supplied the prototype photograph, Night Atlas campus artwork and August 2026 survey records. The interactive campus uses simulated light levels. Research uses the 15 August field log. The <a href="assets/prototype.jpg">original prototype photo</a> is shown against a studio backdrop in the gallery.</p>
+        <p>Model rendered with <a href="assets/LICENSE">Three.js</a>. Type set in <a href="assets/dm-sans-license.txt">DM Sans</a> and <a href="assets/newsreader-license.txt">Newsreader</a>. OpenAI Codex assisted with website design, code, copy and data presentation in December 2026.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>StellarGaze</strong><span>Conrad Challenge · Shenzhen</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
