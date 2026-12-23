@@ -18,8 +18,8 @@ a:hover{color:white}
 .bar,.brand,nav,.meter,.guide,.thumbs,.thumbs button,#lamp,.log-actions,footer .wrap{display:flex;align-items:center}
 .bar{height:calc(var(--header) - 1px);justify-content:space-between}
 .bar a{text-decoration:none;color:inherit}
-.brand{gap:9px;font-size:1.38rem;font-weight:750;letter-spacing:-.045em}
-.brand svg{color:var(--mint)}
+.brand{font-size:1.38rem;font-weight:750;letter-spacing:-.045em}
+nav .cloud-demo-nav{white-space:nowrap;color:var(--mint);font-weight:650}
 nav{gap:clamp(22px,3vw,52px);margin-right:4%;color:#d2dce0;font-size:.96rem;font-weight:500}
 nav a{position:relative;line-height:44px}
 nav a:hover,nav a[aria-current]{color:var(--mint)}
@@ -145,6 +145,12 @@ footer strong{color:white;font-size:1.12rem}
  .roster div{display:grid;grid-template-columns:6rem 1fr;gap:1rem;align-items:baseline}
  .roster dt{font-size:1.25rem}.roster dd{font-size:.95rem;margin:0}
  footer .wrap{flex-wrap:wrap;gap:14px}footer span{order:3;width:100%}
+}
+@media(max-width:470px){
+ :root{--header:127px}
+ nav{display:grid;grid-template-columns:repeat(4,max-content);gap:0 6px}
+ nav a{line-height:32px}
+ nav .cloud-demo-nav{grid-column:1/-1;justify-self:start}
 }
 @media(max-width:370px){
  nav{font-size:.8rem}.guide{font-size:.79rem}.meter{gap:5px}#lamp{font-size:.8rem}.toggle{width:29px;height:16px}.toggle:after{width:10px;height:10px;transform:translateX(13px)}
