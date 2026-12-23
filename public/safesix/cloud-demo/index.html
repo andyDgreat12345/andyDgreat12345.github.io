@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a101b">
+    <meta name="description" content="Explore the interactive Firemask Cloud simulation for the SafeSix mask.">
+    <title>Firemask Cloud demo | SafeSix</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #071123;
+        color: #eef1f6;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 20px;
+        padding: 8px clamp(12px, 3vw, 36px);
+        border-bottom: 1px solid #f7f9fc33;
+        background: #0a101b;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(15px, 2.4vw, 22px);
+        font-weight: 600;
+        letter-spacing: -.025em;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 24px;
+        background: #ffd454;
+        color: #101c35;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      a:hover { background: #ffea9f }
+      a:focus-visible { outline: 2px solid #eef1f6; outline-offset: 3px }
+      main { min-width: 0; min-height: 0 }
+      iframe { display: block; width: 100%; height: 100%; border: 0 }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../#cloud-demo"><span aria-hidden="true">←</span> Back to SafeSix</a>
+      <h1>Firemask Cloud demo</h1>
+    </header>
+    <main>
+      <iframe
+        title="Firemask Cloud Futian incident simulation"
+        src="https://andydgreat12345.github.io/Hackathon-fire-mask/conrad/"
+      ></iframe>
+    </main>
+  </body>
+</html>
